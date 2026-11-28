@@ -1,0 +1,97 @@
+1. Intro
+
+    Database - Stores Data
+    SQL - Speak to Database
+    DBMS - (Data Base Management System) - Manages Database
+    Server - Fisical mashine where the Database lives
+
+    Databasese:
+    -> SQL
+        Relational - relation between tables
+            (Microsoft SQL Server, MySQL, PostgreSQL)
+    -> NO SQL
+        Key-Value - Data is organized like in dictionary, we have a word which is key and value which is definition
+            (Redis, Amazon DynamoBD)
+        Column-Based - Gruping data in columns, used when you are storring huge ammount of data and whant to serch through it
+            (Apache Cassandra, Amazon Redshift)
+        Grapf - relationship beteen objects in the database, data points
+            (Neo4j)
+        Document - data is stored in one document and important is to fit entire data in one page.
+            (MongoDB)
+        
+    SERVER -> DATABASE (can have multiple databased in one server) -> SCHEMA (it is like groups of databse - for example Orders, Customers etc.)
+    -> TABLE (organize data in columns/fields and rows/record) - every row is one record
+
+    Eatch record has to have PRIMARY KEY for example ID, should be unic for every record
+    Values in fileds has to have specific data types in every column (Int, Decimal, Char, Varchar, DateTime...)
+
+    To create something in Database you are usiong:
+    -> Data Definition Lenguage (DDL): 
+            CREATE - Create empty tables
+            ALTER - Edit existing table
+            DROP - delete a table
+    
+    To modify existiong data:
+    -> Data Manipulation Language (DML)
+            INSERT - insert new data
+            UPDATE - update existing data
+            DELETE - detete data from a table
+    
+    QUERY - a question to DATABASE with an aswer from it
+
+    To ask something about data in the Database:
+    -> Data Query Language
+            SELECT - pick something from a table
+
+SELECT - you can use it with * (all columns) or column name to select data columns
+FROM - select table
+WHERE - Filter a data before agrigation using int values for int columns or string values for string columns,
+        String are written in '', != not equal, = equal
+ORDER BY - use with column name and parameter:
+            ASC (from lowest to highest) DESC (from highest to lowest) loke
+            ORDER BY score DESC
+            You can olso nest that word
+GROUP BY - Combine rows with tha same value, agregates a coluym by another column:
+            For example total score by countries
+
+            SELECT
+                country,
+                SUM(score) AS total_score
+            FROM customers
+            GROUP BY country
+
+            (take table customers and show country and score columns, 
+            group tham by countries 
+            but sumarise the score and name new columnt to total_score
+             - this name is only living inside the query, 
+                we are not adding it to the table)
+HAVING - filter data after agrigation so the order must be:
+    SELECT 
+        country,
+        SUM(score) AS total_score,
+        COUNT(id) AS total_customers
+    FROM customers
+    WHERE score > 400
+    GROUP BY country
+    HAVING SUM(score) > 500
+    ORDER BY total_score DESC
+
+DISTINCT - removes duplicates
+    SELECT DISTINCT
+        country
+    FROM customers
+    (this will show unic list of countries)
+
+TOP - restrict the number of Rows return.
+    SELECT TOP (3)
+        *
+    FROM customers
+
+If you want to combine multiple querys in one query file you need to add ; at the end of every query
+
+You can add values from you to the query except of those from database
+SELECT
+    id,
+    first_name
+    'New Customer' AS Customer_type
+FROM customers
