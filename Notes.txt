@@ -46,7 +46,7 @@
 SELECT - you can use it with * (all columns) or column name to select data columns
 FROM - select table
 WHERE - Filter a data before agrigation using int values for int columns or string values for string columns,
-        String are written in '', != not equal, = equal
+        String are written in '', != (<>) not equal, = equal
 ORDER BY - use with column name and parameter:
             ASC (from lowest to highest) DESC (from highest to lowest) loke
             ORDER BY score DESC
@@ -95,3 +95,131 @@ SELECT
     first_name
     'New Customer' AS Customer_type
 FROM customers
+
+-> DDL
+
+CREATE - create a table in your database
+CREATE TABLE persons (
+    id INT NOT NULL,
+    person_name VARCHAR(50) NOT NULL,
+    birth_date DATE,
+    phone VARCHAR(15) NOT NULL,
+    CONSTRAINT pk_persons PRIMARY KEY (id)
+)
+
+ATER - to add something to the table
+ALTER TABLE persons
+ADD email VARCHAR (50) NOT NULL
+
+DROP - Delete column from a table
+ALTER TABLE persons
+DROP COLUMN phone
+
+-> DML
+INSERT - used to inset new rows into data table
+- you can manually do it by:
+	INSERT INTO table_name (column1, column2...)
+	VALUES (column1_value, column2_value...)
+- you can do it by SELECTing data from different table
+	INSERT INTO persons (id, person_name, birth_date, phone)
+	SELECT
+    		id,
+    		first_name AS person_name,
+    		NULL AS birth_date,
+    		'Unknown' AS phone
+	FROM customers
+UPDATE - change the content of already existing row
+	UPDATE customers
+	SET score = 0
+	WHERE id = 6
+	(Make sure to use WHERE so you affect only the data row you want to affect)
+
+If you want to check if value is equal to NULL you use IS NULL not = NULL like this:
+	UPDATE customers
+	SET score = 0
+	WHERE score IS NULL
+
+DELETE - remove rows from a table, use it with WHERE
+DELETE FROM customers
+WHERE id > 5
+
+TRANCATE TABLE - it is not deleting rows for a table, it is clearing the data from a row but the row stays there
+
+There are logical operators available: AND, OR, NOT, BETWEEN
+SELECT * FROM customers
+WHERE country <> 'USA' AND score > 500
+
+BETWEEN - boundaries are inclusive
+SELECT * FROM customers
+WHERE score BETWEEN 100 AND 500
+
+Membership operators:
+IN - checking if some value is a member of a list
+NOT IN - the opposite of IN
+SELECT * FROM customers
+WHERE country IN ('Germany', 'USA')
+
+Search operator:
+LIKE - you are searching a specific pattern in text
+Use with % which means everything or _ which is only one character
+------------------
+
+If you want to join the tables by Columns so Tab1_Col... | Tab2_Col... you are JOINing the data
+If both tables have the same columns and you want to connect those table use SET operators
+
+Usecases of JOIN:
+1. To recombine Data, create a big picture
+2. Data Enrichment, extra info
+3. Check existence of data from a data in different table
+
+Ways of JOINing data:
+1. NO JOIN - rtetun data from 2 tables, all the rows of table A and B
+SELECT * FROM customers;
+SELECT * FROM orders;
+
+2. INNER JOIN - Return only a matching rows from table A and B
+SELECT * FROM customers 
+INNER JOIN orders
+ON customers.id = orders.customer_id 
+- This is a key ON which SQL join data - common value frot table A and B
+You can filter the columns that you want from both tables.
+SELECT
+    customers.id,
+    customers.first_name,
+    orders.order_id,
+    orders.sales
+FROM customers 
+INNER JOIN orders
+ON customers.id = orders.customer_id
+
+Left JOIN - everything from table A and matching data from table B
+SELECT * FROM customers
+LEFT JOIN orders
+ON customers.id = orders.customer_id
+It will include every customer even those without any order, when there is no match SQL will show NULL in data element
+
+RIGHT JOIN - everything from table B and matching data from table A - can be used in the same cases as LEFT JOIN
+
+FULL JOIN - it will combine table A and B matching key element
+SELECT * FROM orders
+FULL JOIN customers
+ON customers.id = orders.customer_id
+
+LEFT ANTI JOIN - You are using left join but with the filter.
+SELECT * FROM customers
+LEFT JOIN orders
+ON customers.id = orders.customer_id
+WHERE orders.customer_id IS NULL
+
+RIGHT ANTI JOIN - opposite of LEFT ANTI JOIN
+
+FULL ANTI JOIN - return only the rows that don't match in table A and B
+SELECT * FROM customers
+FULL JOIN orders
+ON customers.id = orders.customer_id
+WHERE orders.customer_id IS NULL OR customers.id IS NULL
+
+CROSS JOIN - All passable combination of join of table A nad B
+SELECT * FROM customers
+CROSS JOIN orders
+
