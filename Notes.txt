@@ -223,3 +223,61 @@ CROSS JOIN - All passable combination of join of table A nad B
 SELECT * FROM customers
 CROSS JOIN orders
 
+ERM - Entity Relationship Model - Model that describes relationship between tables. Which PrimaryKey from one table is Connected to which ForainKey of other
+-------------------------
+
+Combini9g data by adding Rows, there are rules:
+1. The same number of columns of both tables/query tables
+2. Data types of columns shall match
+3. ORDER BY is used only once at the end of hole combining query
+4. Order of columns of both queries shall be the same
+5. First query is responsible for column names. SQL ignores aliases in second query
+6. You are responsible for result correctness
+
+UNION - Combine two tables but it will remove duplicates
+SELECT 
+    FirstName,
+    LastName
+FROM Sales.Customers
+
+UNION
+
+SELECT
+    FirstName,
+    LastName
+FROM Sales.Employees
+
+UNION ALL - the same as union but it is not removing duplicates, but it is faster
+
+EXCEPT - It will show every items from table A that is not in table B. 
+	Used to check the data during data migration to make sure that everything is moved. You are comparing new data table with old one and checking if everything from table A is now in table B.
+	Used to compare data from one database when you have to store not duplicated data in other Database. Table A (ID: 1, 2) Table B (ID 1, 3) EXCEPT -> Table C (ID: 1, 2, 3)
+
+SELECT 
+    FirstName,
+    LastName
+FROM Sales.Customers
+
+EXCEPT
+
+SELECT
+    FirstName,
+    LastName
+FROM Sales.Employees
+(Show customers that are not employees)
+
+INTERSECT - It will show only matching items from both tables
+SELECT 
+    FirstName,
+    LastName
+FROM Sales.Customers
+
+INTERSECT
+
+SELECT
+    FirstName,
+    LastName
+FROM Sales.Employees
+(Show customers that are at the same time employees)
+
+WARNING! ALWAYS USE COLUMN NAMES WHEN JOING THEN AS WHEN SOMETHING CHANGE IS FUTURE TABLES YOU WILL SEE IT IN THE QUERY
