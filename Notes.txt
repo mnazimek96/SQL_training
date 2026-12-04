@@ -281,3 +281,97 @@ FROM Sales.Employees
 (Show customers that are at the same time employees)
 
 WARNING! ALWAYS USE COLUMN NAMES WHEN JOING THEN AS WHEN SOMETHING CHANGE IS FUTURE TABLES YOU WILL SEE IT IN THE QUERY
+
+EXCEPT - can be used to check if migration of data was successful and both tables table A and B are identical:
+Table A EXCEPT Table B - empty
+Table B EXCEPT Table A - empty
+-------------------------------
+= Both Tables are identical
+
+In SQL you have some functions that can enable you the possibility to modify data
+
+-> String functions 
+1. CONCAT - combine strings
+SELECT
+    Sales.Customers.FirstName,
+    Sales.Customers.LastName,
+    CONCAT(Sales.Customers.FirstName, ' ', Sales.Customers.LastName) AS full_name
+FROM Sales.Customers
+
+2. UPPER and LOWER - make string upper/lower case
+SELECT
+    Sales.Customers.FirstName,
+    Sales.Customers.LastName,
+    CONCAT(UPPER(Sales.Customers.FirstName), ' ', LOWER(Sales.Customers.LastName)) AS full_name
+FROM Sales.Customers
+
+3. TRIM - Remove spaces from a string at the the end or beginning, you can use it fro detecting white spaces in the data:
+SELECT first_name FROM customers
+WHERE first_name != TRIM(first_name)
+
+4. REPLACE - replace a specific catcher from a string
+SELECT 'file.txt', REPLACE('file.txt', '.txt', '.csv')
+
+5. LEN - calculate length of string
+SELECT 'file.txt', LEN('file.txt') = 8
+
+6. LEFT/RIGHT - extract a specific number of characters from left/right sight of string
+SELECT 
+    Sales.Customers.FirstName,
+    LEFT(Sales.Customers.FirstName, 2),
+    RIGHT(Sales.Customers.FirstName, 2)
+FROM Sales.Customers
+
+7. SUBSTRING - Extract specific part of string, you need to specify starting point and number of characters, Starting point is numbered from 1 so the first char is 1.
+SELECT 
+    Sales.Customers.FirstName,
+    LEFT(Sales.Customers.FirstName, 2),
+    RIGHT(Sales.Customers.FirstName, 2),
+    SUBSTRING(Sales.Customers.FirstName, 2, LEN(Sales.Customers.FirstName))
+FROM Sales.Customers
+
+-> Number Functions
+1. ROUND - rounding number
+SELECT 3.516,
+ROUND(3.516, 2) = 3.52
+
+2. ABS - remove - from a number so from -10 you will get 10
+SELECT -3.516,
+ABS(-3.516)
+
+3. AVG
+
+4. SUM
+
+-> Datę and Time functions
+Timestamp = Datetime
+
+1. GETDATE - get time and date - INT as output
+GETDATE() AS Today
+
+2. YEAR/MONTH/DAY - get only one from a date - INT as output
+YEAR(GETDATE()) AS Today
+
+3. DATEPART - you can check what part of the year is it WEEK, QUARTER - INT as output
+DATEPART(WEEK, GETDATE()) AS Today
+DATEPART(QUARTER, GETDATE()) AS Today
+
+4. DATENAME - get a name of a day, month... you will get a string as output
+DATENAME(WEEKDAY, GETDATE()) AS Today
+DATENAME(MONTH, GETDATE()) AS Today
+
+5. DATETRUNC - extract a specific part from a date, when you use it with lets say minute, date will be kept from year to minute and secouns will be reseted to default values, you can use it to check how many orders where there in a specific year, mont day etc.
+SELECT
+    DATETRUNC(year, Sales.Orders.CreationTime) AS date,
+    COUNT(*) AS order_count
+FROM Sales.Orders
+WHERE YEAR(Sales.Orders.CreationTime) = 2025
+GROUP BY DATETRUNC(year, Sales.Orders.CreationTime)
+
+6. EOMONT - shows end of month of date you input
+SELECT
+    Sales.Orders.CreationTime AS OrderCreationTime,
+    EOMONTH(Sales.Orders.CreationTime) AS LastDayOfMonth,
+    DATETRUNC(MONTH, EOMONTH(Sales.Orders.CreationTime)) AS FirstDayOfMonth
+FROM
+    Sales.Orders
