@@ -375,3 +375,34 @@ SELECT
     DATETRUNC(MONTH, EOMONTH(Sales.Orders.CreationTime)) AS FirstDayOfMonth
 FROM
     Sales.Orders
+
+-> Formating and casting
+ Date format International Standart ISO 8601: yyyy-MM-dd HH:mm:ss
+
+1. FORMAT(value, format [,culture])
+SELECT
+    OrderID,
+    OrderDate,
+    FORMAT(OrderDate, 'dd/MM/yyyy') AS new_date,
+    FORMAT(OrderDate, 'dd') AS dd, -- Will show 01
+    FORMAT(OrderDate, 'ddd') AS ddd, -- Will show Wed (shortened weekday name)
+    FORMAT(OrderDate, 'dddd') AS dddd, -- Will show Wednesday (full weekday name)
+    FORMAT(OrderDate, 'MM') AS MM, -- Will show 01
+    FORMAT(OrderDate, 'MMM') AS MMM, -- Will show Jan (shortened month name)
+    FORMAT(OrderDate, 'MMMM') AS MMMM -- Will show January (full month name)
+FROM Sales.Orders
+
+--------------------
+
+SELECT
+    OrderID,
+    CreationTime,
+    'Day ' 
+    + FORMAT(CreationTime, 'ddd MMM ') 
+    + 'Q' 
+    + CAST(DATEPART(QUARTER, CreationTime) AS VARCHAR) -- or DATENAME(quarter, CreationTime)
+    + ' ' 
+    + FORMAT(CreationTime, 'yyyy HH:mm:ss tt')
+FROM Sales.Orders
+
+-- it will show date as: Day Wed Jan Q1 2025 12:34:56 PM
