@@ -406,3 +406,75 @@ SELECT
 FROM Sales.Orders
 
 -- it will show date as: Day Wed Jan Q1 2025 12:34:56 PM
+--------------------
+SELECT
+    FORMAT(OrderDate, 'MMM yy'),
+    COUNT(*)
+FROM Sales.Orders
+GROUP BY FORMAT(OrderDate, 'MMM yy')
+
+2. CONVERT(data_type, value [,style] - Convert dates, strings, integers based on optional style parameter - it is CAST + formatting 
+
+SELECT
+    CONVERT(INT, '123') AS string_to_int,
+    CONVERT(DATE, '2026-12-06') AS date_string,
+    CONVERT(DATE, CreationTime),
+    CONVERT(TIME, CreationTime)
+FROM Sales.Orders
+
+3. CAST(value AS data_type) - switch datatype to another data type
+CAST('123' AS INT)
+
+-> Date manipulations
+1. DATEADD(part, interval, date)
+SELECT
+    Sales.Orders.OrderDate,
+    DATEADD(year, 2, OrderDate) AS [two years later],
+    DATEADD(month, 3, OrderDate) AS [three months later],
+    DATEADD(day, -10, OrderDate) AS [ten days erlier]
+FROM Sales.Orders
+
+2. DATEDIFF(part, start_date, end_date)
+SELECT
+    OrderDate,
+    ShipDate,
+    DATEDIFF(day, OrderDate, ShipDate) AS [day diff]
+FROM Sales.Orders
+
+- calculate age of employees
+SELECT
+    DATEDIFF(year, BirthDate, GETDATE()) AS [Age of employee]
+FROM Sales.Employees
+
+- calculate average days of shipping for every month
+SELECT
+    MONTH(OrderDate) AS OrderMonth,
+    AVG(DATEDIFF(day, OrderDate, ShipDate)) AS DaysToShip
+FROM Sales.Orders
+GROUP BY MONTH(OrderDate)
+
+---------------------
+
+LAG() - access previous records
+SELECT
+OrderID,
+OrderDate,
+LAG(OrderDate) OVER (ORDER BY OrderDate) AS PreviousOrderDate,
+DATEDIFF(DAY, LAG(OrderDate) OVER (ORDER BY OrderDate), OrderDate) AS DaysSinceLastOrder
+FROM Sales.Orders
+
+---------------------
+
+-> Datę validation
+
+TRY_CONVERT(type, value) - try to convert a value to type and if it fails it returns NULL
+
+SELECT
+    OrderDate,
+    CASE
+        WHEN TRY_CONVERT(DATE, OrderDate) IS NOT NULL
+        THEN 1
+        ELSE 0
+    END AS IsValidDate
+FROM Sales.Orders;
+(This checks if value is a date, if yes than return 1, if not 0)
