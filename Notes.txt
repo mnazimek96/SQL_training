@@ -478,3 +478,24 @@ SELECT
     END AS IsValidDate
 FROM Sales.Orders;
 (This checks if value is a date, if yes than return 1, if not 0)
+
+-> NULL functions
+1. ISNULL(value, replacement_value) - it replaces value if it is NULL
+SELECT 
+    ISNULL(ShipAddress,'Not Specified') 
+FROM Sales.Orders
+
+2.COALESCE(value1, value2, value3, ...) - checks for the NULL in a list of items, if two items are passed than it works like ISNULL, if more it first checks in value1 if NULL than check value2 if NULL check value3 and so on.
+SELECT 
+    COALESCE(ShipAddress, BillAddress, 'Not Specified') AS Address
+FROM Sales.Orders
+
+-------------------------
+WARNING!!!
+COALESCE() is used across any database but ISNULL() can be different for different databases
+-------------------------
+AGREGATE functions like AVG(), SUM() etc ignores NULL values so in order to calculate something you need to use COALESE() before doing any mathematical operations.
+-------------------------
+NULL + INT = NULL
+NULL + VARCHAR = NULL
+-------------------------
